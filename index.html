@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mantresh Agrawal | Trader, Researcher, Investor</title>
+<meta name="description" content="Mantresh Agrawal: MS Finance candidate at Simon Business School. Trading Indian and US markets since 2020, analyst at the Meliora Fund, deal execution at the Simon School Venture Fund.">
+<meta property="og:title" content="Mantresh Agrawal | Trader, Researcher, Investor">
+<meta property="og:description" content="In the market since 2020. Meliora Fund, Simon School Venture Fund, CFA Institute Research Challenge.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mantreshagrawal2048-netizen.github.io/portrait.jpg">
+<meta name="theme-color" content="#06080B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23000'/%3E%3Cpath d='M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6L12 16.6l-5 2.6.9-5.6-4-3.9 5.6-.8z' fill='%23FFC800'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE   a trader's desk at night: dark, exact, alive
+  IDEA    the site behaves like a trading terminal: open positions, deal flow, a desk, closed positions
+  PICTURE live candlestick field behind the name; real equity curve with a crosshair
+  COLOUR  near-black + white type + one signal green; red/amber only where they mean something
+  TYPE    Geist for everything, Geist Mono for every number and label
+*/
+:root{
+  --bg:#06080B; --bg2:#090C10; --panel:#0D1117; --panel2:#121821;
+  --line:#1A212B; --line2:#263040;
+  --text:#E9EEF3; --muted:#8C97A6; --dim:#5D6776;
+  --green:#00E599; --green-d:#00B377; --green-a:rgba(0,229,153,.12);
+  --red:#FF4D5E; --amber:#FFB547;
+  --sans:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+::selection{background:var(--green);color:#000}
+.wrap{width:min(1240px,90vw);margin-inline:auto}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--green);color:#000;padding:8px 14px;z-index:300}
+.skip:focus{left:8px}
+.mono{font-family:var(--mono)}
+.up{color:var(--green)} .dn{color:var(--red)}
+
+/* labels */
+.tag{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--green);display:inline-flex;align-items:center;gap:8px}
+.live{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(0,229,153,.6);animation:pulse 1.8s infinite;flex:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,229,153,.55)}70%,100%{box-shadow:0 0 0 9px rgba(0,229,153,0)}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:600;font-size:.93rem;text-decoration:none;padding:14px 22px;border-radius:6px;border:1px solid transparent;transition:background .2s,border-color .2s,color .2s,transform .2s;cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn .k{font-family:var(--mono);font-size:.8rem;transition:transform .2s}
+.btn:hover .k{transform:translateX(3px)}
+.btn.go{background:var(--green);color:#03140D}
+.btn.go:hover{background:#3DFFB8}
+.btn.out{border-color:var(--line2);color:var(--text);background:rgba(255,255,255,.02)}
+.btn.out:hover{border-color:var(--text)}
+
+/* ================= NAV ================= */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;background:rgba(6,8,11,.72);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.mark{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--green);display:grid;place-items:center;background:#000;flex:none}
+.mark svg{width:20px;height:20px}
+.mark path{fill:#FFC800}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav ul a{font-size:.88rem;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav ul a:hover,.nav ul a.on{color:var(--text)}
+.mkt{margin-left:auto;display:flex;gap:18px;font-family:var(--mono);font-size:.72rem;color:var(--muted);white-space:nowrap}
+.mkt span{display:inline-flex;align-items:center;gap:6px}
+.mkt i{width:6px;height:6px;border-radius:50%;background:var(--dim)}
+.mkt .open i{background:var(--green);box-shadow:0 0 8px var(--green)}
+.mkt b{color:var(--text);font-weight:500}
+.nav .btn{padding:9px 16px;font-size:.84rem}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line2);border-radius:6px;width:42px;height:42px;color:var(--text);cursor:pointer}
+.burger span{display:block;width:18px;height:1.5px;background:currentColor;margin:4px auto}
+
+/* ================= HERO ================= */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden;isolation:isolate}
+#candles{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:.55}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(60% 70% at 25% 50%,rgba(6,8,11,.92),rgba(6,8,11,.55) 60%,rgba(6,8,11,.2)),
+  linear-gradient(180deg,rgba(6,8,11,.4),transparent 30%,transparent 70%,var(--bg))}
+.hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:72px;align-items:center}
+.hero h1{font-size:clamp(3.4rem,8.4vw,7.6rem);line-height:.9;letter-spacing:-.055em;font-weight:800;margin:22px 0 26px}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(233,238,243,.85)}
+.hero .lead{font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.35;letter-spacing:-.015em;font-weight:500;max-width:30ch;margin:0 0 18px}
+.hero .lead em{font-style:normal;color:var(--green)}
+.hero p.sub{color:var(--muted);max-width:52ch;margin:0 0 34px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+.idcard{position:relative;border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid var(--line2);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(0,229,153,.06)}
+.idcard img{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;filter:saturate(.9) contrast(1.05)}
+.idcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,8,11,.95));pointer-events:none}
+.corner{position:absolute;width:22px;height:22px;border-color:var(--green);border-style:solid;z-index:2}
+.corner.tl{top:12px;left:12px;border-width:2px 0 0 2px}.corner.tr{top:12px;right:12px;border-width:2px 2px 0 0}
+.corner.bl{bottom:12px;left:12px;border-width:0 0 2px 2px}.corner.br{bottom:12px;right:12px;border-width:0 2px 2px 0}
+.idmeta{position:absolute;left:24px;right:24px;bottom:24px;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.idmeta b{display:block;font-size:1.05rem;letter-spacing:-.01em}
+.idmeta small{font-family:var(--mono);font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.idmeta .tag{font-size:.66rem}
+.scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-family:var(--mono);font-size:.68rem;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-cue::after{content:"";width:1px;height:34px;background:linear-gradient(var(--green),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ================= SECTIONS ================= */
+section{padding:130px 0;position:relative}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:60px}
+.head h2{font-size:clamp(2.4rem,5vw,4.2rem);line-height:.98;letter-spacing:-.045em;font-weight:800;margin:16px 0 0}
+.head h2 span{color:var(--dim)}
+.head p{margin:0;color:var(--muted);font-size:1.05rem;max-width:52ch}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;transition:border-color .25s,transform .25s,background .25s}
+.card:hover{border-color:var(--line2)}
+
+/* open positions */
+.positions{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pos{padding:26px 26px 24px;display:flex;flex-direction:column;text-decoration:none;position:relative;overflow:hidden}
+.pos::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--green),transparent);opacity:0;transition:opacity .3s}
+.pos:hover{transform:translateY(-3px);background:var(--panel2)}
+.pos:hover::before{opacity:1}
+.pos .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:30px}
+.pos .since{font-family:var(--mono);font-size:.7rem;color:var(--dim);text-transform:uppercase}
+.pos .org{font-family:var(--mono);font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}
+.pos h3{font-size:1.5rem;line-height:1.15;letter-spacing:-.03em;margin:0 0 12px;font-weight:700}
+.pos p{color:var(--muted);margin:0 0 28px;font-size:.95rem}
+.pos .kpi{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line2);padding-top:16px}
+.pos .kpi b{font-family:var(--mono);font-size:1.3rem;font-weight:500;letter-spacing:-.02em}
+.pos .kpi span{font-family:var(--mono);font-size:.7rem;color:var(--dim);text-transform:uppercase;text-align:right}
+.pos .arrow{position:absolute;right:22px;bottom:70px;font-family:var(--mono);color:var(--dim);transition:color .2s,transform .2s}
+.pos:hover .arrow{color:var(--green);transform:translate(3px,-3px)}
+
+/* meliora */
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.facts{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:0}
+.facts li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.facts li span{color:var(--muted)}
+.facts li b{font-family:var(--mono);font-weight:500;text-align:right}
+.prose p{color:var(--muted);margin:0 0 16px;max-width:56ch}
+.prose p strong{color:var(--text);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{font-family:var(--mono);font-size:.78rem;padding:6px 10px;border:1px solid var(--line2);border-radius:5px;color:var(--text);background:var(--panel)}
+.chips li.hl{border-color:rgba(0,229,153,.4);color:var(--green);background:var(--green-a)}
+.alloc{padding:28px}
+.alloc-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:22px}
+.alloc-h h3{margin:0;font-size:1.1rem;letter-spacing:-.01em}
+.alloc-h small{font-family:var(--mono);font-size:.7rem;color:var(--dim);text-transform:uppercase}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:178px 1fr 60px;gap:14px;align-items:center;font-size:.86rem;padding:4px 0;border-radius:4px;cursor:default}
+.bar .nm{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .tr{height:22px;background:rgba(255,255,255,.03);border-radius:3px;position:relative;overflow:hidden}
+.bar .fl{position:absolute;inset:0 auto 0 0;width:0;background:#2A3442;border-radius:3px;transition:width 1.2s cubic-bezier(.2,.8,.2,1),background .2s}
+.bar .v{font-family:var(--mono);text-align:right;color:var(--muted)}
+.bar:hover .fl{background:#3A4758}
+.bar:hover .nm,.bar:hover .v{color:var(--text)}
+.bar.me .fl{background:var(--green)}
+.bar.me .nm,.bar.me .v{color:var(--green)}
+.bar.me .nm::after{content:" ← my team";font-family:var(--mono);font-size:.7rem}
+.alloc-f{display:flex;justify-content:space-between;gap:16px;margin-top:22px;padding-top:16px;border-top:1px dashed var(--line2);font-family:var(--mono);font-size:.72rem;color:var(--dim)}
+.alloc-f #hover{color:var(--text)}
+
+/* deals */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-bottom:28px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.flow div{padding:20px 20px 22px;border-right:1px solid var(--line);position:relative}
+.flow div:last-child{border-right:0}
+.flow small{font-family:var(--mono);font-size:.68rem;color:var(--dim)}
+.flow b{display:block;margin-top:6px;font-size:1rem;letter-spacing:-.01em}
+.flow p{margin:4px 0 0;font-size:.82rem;color:var(--muted)}
+.flow .mine{background:linear-gradient(180deg,var(--green-a),transparent)}
+.flow .mine small{color:var(--green)}
+.flow-note{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.72rem;color:var(--muted);margin:-12px 0 36px}
+.flow-note i{width:18px;height:3px;background:var(--green);border-radius:2px}
+.deals{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.deal{padding:20px 18px 18px;display:flex;flex-direction:column}
+.deal .top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.68rem;color:var(--dim);margin-bottom:28px}
+.deal .top b{color:var(--amber);font-weight:500}
+.deal h3{font-size:1.05rem;line-height:1.25;letter-spacing:-.015em;margin:0 0 6px}
+.deal .sec{font-family:var(--mono);font-size:.7rem;color:var(--green);text-transform:uppercase;margin:0 0 18px}
+.deal ul{list-style:none;margin:auto 0 0;padding:14px 0 0;border-top:1px dashed var(--line2);display:grid;gap:6px}
+.deal li{font-size:.8rem;color:var(--muted);display:flex;gap:8px}
+.deal li::before{content:"›";color:var(--green);font-family:var(--mono)}
+.deal:hover{transform:translateY(-3px);border-color:rgba(0,229,153,.35)}
+.nda{margin-top:22px;display:flex;gap:12px;align-items:flex-start;font-size:.84rem;color:var(--dim);max-width:80ch}
+.nda svg{flex:none;width:16px;height:16px;margin-top:3px;color:var(--muted)}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:40px}
+.stats3 div{padding:22px 0 22px;border-right:1px solid var(--line);padding-left:24px}
+.stats3 div:first-child{padding-left:0}
+.stats3 div:last-child{border-right:0}
+.stats3 b{display:block;font-family:var(--mono);font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:500;letter-spacing:-.04em;line-height:1}
+.stats3 span{font-size:.86rem;color:var(--muted)}
+
+/* desk */
+.desk{display:grid;grid-template-columns:360px 1fr;gap:16px}
+.capital{padding:30px 28px;display:flex;flex-direction:column;gap:26px;background:radial-gradient(120% 80% at 0% 0%,rgba(0,229,153,.10),transparent 60%),var(--panel)}
+.capital .big{font-family:var(--mono);font-size:clamp(2.8rem,5vw,3.8rem);font-weight:500;letter-spacing:-.06em;line-height:1;margin:10px 0 8px}
+.capital p{margin:0;color:var(--muted);font-size:.93rem}
+.capital dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0}
+.capital dl div{padding:12px 0;border-top:1px solid var(--line)}
+.capital dt{font-family:var(--mono);font-size:.66rem;color:var(--dim);text-transform:uppercase}
+.capital dd{margin:2px 0 0;font-weight:600}
+.chart{padding:24px 26px 18px;position:relative}
+.chart-h{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.chart-h h3{margin:0;font-size:1.1rem;letter-spacing:-.01em}
+.chart-h small{display:block;font-family:var(--mono);font-size:.7rem;color:var(--dim);margin-top:4px;text-transform:uppercase}
+.bt{font-family:var(--mono);font-size:.66rem;color:var(--amber);border:1px solid rgba(255,181,71,.35);padding:3px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:.06em}
+.readout{font-family:var(--mono);font-size:.82rem;margin:16px 0 6px;min-height:1.4em;color:var(--muted)}
+.readout b{color:var(--text);font-weight:500}
+#eq{width:100%;height:320px;display:block;cursor:crosshair;touch-action:pan-y}
+#eq text{font-family:var(--mono);font-size:10.5px;fill:var(--dim)}
+.cs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:8px}
+.cs div{padding:14px 0 4px}
+.cs small{display:block;font-family:var(--mono);font-size:.66rem;color:var(--dim);text-transform:uppercase}
+.cs b{font-family:var(--mono);font-size:1.25rem;font-weight:500;letter-spacing:-.03em;white-space:nowrap}
+.desk-b{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;margin-top:56px}
+.desk-b h3{font-size:1.6rem;letter-spacing:-.03em;margin:0 0 14px}
+.tf{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tf span{font-family:var(--mono);font-size:.74rem;padding:7px 11px;border:1px solid var(--line2);border-radius:5px;color:var(--muted)}
+.tf b{color:var(--green);font-weight:500}
+table.st{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.9rem}
+table.st caption{caption-side:top;text-align:left;font-size:.7rem;color:var(--dim);text-transform:uppercase;padding-bottom:12px;letter-spacing:.06em}
+table.st th{font-weight:500;font-size:.68rem;text-transform:uppercase;color:var(--dim);text-align:right;padding:10px 0;border-bottom:1px solid var(--line2)}
+table.st td{text-align:right;padding:16px 0;border-bottom:1px solid var(--line);font-size:1.02rem}
+table.st th:first-child,table.st td:first-child{text-align:left}
+table.st td:first-child{font-family:var(--sans);font-weight:700}
+.disc{font-size:.8rem;color:var(--dim);margin:16px 0 0;line-height:1.6}
+
+/* research */
+.research{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.rs{display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.rs .vis{background:#080B0F;border-right:1px solid var(--line);padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:280px}
+.rs .vis .tag{color:var(--muted)}
+.rs .body{padding:24px 24px 22px;display:flex;flex-direction:column}
+.rs .kind{font-family:var(--mono);font-size:.7rem;color:var(--green);text-transform:uppercase;margin:0 0 10px;letter-spacing:.04em}
+.rs h3{font-size:1.4rem;line-height:1.1;letter-spacing:-.03em;margin:0 0 10px}
+.rs p{font-size:.9rem;color:var(--muted);margin:0 0 20px}
+.rs .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.rs .acts a.tl{font-family:var(--mono);font-size:.78rem;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line2)}
+.rs .acts a.tl:hover{color:var(--green);border-color:var(--green)}
+.rs .btn{padding:10px 16px;font-size:.84rem}
+.rs:hover{border-color:rgba(0,229,153,.3)}
+/* research visuals */
+.pe{display:grid;gap:10px;font-family:var(--mono);font-size:.68rem;color:var(--muted)}
+.pe-r{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center}
+.pe-t{position:relative;height:12px;background:rgba(255,255,255,.04);border-radius:2px}
+.pe-f{position:absolute;top:0;bottom:0;border-radius:2px}
+.pe-ax{display:grid;grid-template-columns:70px 1fr;gap:8px;font-size:.62rem;color:var(--dim)}
+.pe-ax div{position:relative;height:10px}
+.pe-ax span{position:absolute;transform:translateX(-50%)}
+.pe-ax span:first-child{transform:none}
+.bigstat{font-family:var(--mono);font-size:2.6rem;letter-spacing:-.05em;line-height:1;font-weight:500}
+.bigstat small{display:block;font-size:.68rem;letter-spacing:0;color:var(--dim);text-transform:uppercase;margin-top:6px}
+.srcs{list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:.74rem}
+.srcs li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.srcs li span:last-child{color:var(--green)}
+.cover{height:100%;display:grid;place-items:center}
+.cover img{max-height:236px;width:auto;border-radius:3px;box-shadow:0 20px 40px -12px rgba(0,0,0,.8);transform:rotate(-3deg);transition:transform .4s}
+.rs:hover .cover img{transform:rotate(0) scale(1.03)}
+.moon{position:relative;flex:1;display:grid;place-items:center}
+.moon .orb{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E9EEF3,#8C97A6 45%,#2A3442 75%);box-shadow:0 0 60px rgba(233,238,243,.15)}
+.moon .ring{position:absolute;width:190px;height:190px;border:1px dashed var(--line2);border-radius:50%;animation:spin 30s linear infinite}
+.moon .ring::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* closed position */
+.closed{overflow:hidden}
+.closed-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:28px 30px}
+.closed-h h3{margin:8px 0 2px;font-size:1.7rem;letter-spacing:-.03em}
+.closed-h p{margin:0;color:var(--muted)}
+.closed-h .when{font-family:var(--mono);font-size:.74rem;color:var(--dim);text-align:right;text-transform:uppercase}
+.realized{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#080B0F}
+.realized div{padding:22px 22px;border-right:1px solid var(--line)}
+.realized div:last-child{border-right:0}
+.realized b{display:block;font-family:var(--mono);font-size:1.7rem;font-weight:500;letter-spacing:-.04em;line-height:1}
+.realized span{display:block;font-size:.8rem;color:var(--muted);margin-top:8px;line-height:1.4}
+.closed ul{list-style:none;margin:0;padding:8px 30px 26px;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.closed li{padding:14px 0;border-bottom:1px solid var(--line);font-size:.93rem;color:var(--muted);display:flex;gap:12px}
+.closed li::before{content:"✓";color:var(--green);font-family:var(--mono);font-size:.8rem;margin-top:2px}
+
+/* about */
+.about{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.about .card{padding:26px}
+.edu-top{grid-template-columns:1fr;margin-bottom:16px}
+.edu{display:grid;grid-template-columns:1fr 1.4fr;gap:8px 48px;align-items:start}
+.edu h3{grid-column:1/-1}
+.edu .lst{margin-top:0!important;grid-column:2;grid-row:2/5;display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.edu .lst li:nth-last-child(2){border-bottom:0}
+.about2{grid-template-columns:repeat(2,1fr)}
+.about h3{font-family:var(--mono);font-size:.72rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--green);margin:0 0 18px}
+.about .school{font-size:1.25rem;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px}
+.about p{margin:0 0 6px;color:var(--muted);font-size:.93rem}
+.about p.school{color:var(--text)}
+.lst{list-style:none;margin:0;padding:0}
+.lst li{padding:9px 0;border-bottom:1px solid var(--line);font-size:.9rem;color:var(--text)}
+.lst li:last-child{border-bottom:0}
+.sk{padding:10px 0;border-bottom:1px solid var(--line)}
+.sk:last-child{border-bottom:0}
+.sk b{display:block;font-size:.95rem}
+.sk span{font-size:.86rem;color:var(--muted)}
+.ngo{margin-top:16px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:32px;background:radial-gradient(80% 120% at 100% 0%,rgba(0,229,153,.09),transparent 60%),var(--panel)}
+.ngo h3{margin:10px 0 4px;font-size:1.6rem;letter-spacing:-.03em}
+.ngo p{color:var(--muted);margin:0}
+.ngo .n3{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.ngo .n3 div{padding-left:18px;border-left:1px solid var(--line2)}
+.ngo .n3 b{display:block;font-family:var(--mono);font-size:1.9rem;font-weight:500;letter-spacing:-.04em}
+.ngo .n3 span{font-size:.8rem;color:var(--muted)}
+
+/* contact */
+.contact{padding:150px 0 130px;text-align:center;overflow:hidden}
+.contact::before{content:"";position:absolute;left:50%;top:0;width:900px;height:500px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,229,153,.14),transparent);pointer-events:none}
+.contact h2{font-size:clamp(3rem,9vw,8rem);line-height:.9;letter-spacing:-.06em;font-weight:800;margin:20px 0 26px;position:relative}
+.contact h2 span{color:transparent;-webkit-text-stroke:1.5px var(--green)}
+.contact p{color:var(--muted);max-width:46ch;margin:0 auto 34px;font-size:1.05rem}
+.mail{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:clamp(.95rem,2vw,1.3rem);padding:14px 20px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);text-decoration:none;margin-bottom:22px;position:relative}
+.mail:hover{border-color:var(--green)}
+.mail .copy{font-size:.7rem;color:var(--dim);border-left:1px solid var(--line2);padding-left:12px;text-transform:uppercase}
+.contact .cta{justify-content:center;position:relative}
+
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:.78rem;color:var(--dim)}
+.ft{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.ft p{margin:0;max-width:80ch}
+.ft nav{display:flex;gap:20px;font-family:var(--mono)}
+.ft nav a{text-decoration:none;color:var(--muted)}
+.ft nav a:hover{color:var(--green)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:1180px){
+  .mkt{display:none}
+  .nav ul{gap:20px}
+  .deals{grid-template-columns:repeat(3,1fr)}
+  .rs{grid-template-columns:1fr}
+  .rs .vis{border-right:0;border-bottom:1px solid var(--line);min-height:220px}
+}
+@media (max-width:960px){
+  .nav ul,.nav .btn{display:none}
+  .burger{display:block}
+  .nav.open ul{display:flex;flex-direction:column;gap:0;position:absolute;top:64px;left:0;right:0;background:rgba(6,8,11,.98);border-bottom:1px solid var(--line);padding:6px 5vw 16px}
+  .nav.open ul a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-size:1rem;color:var(--text)}
+  .hero-grid,.head,.split,.desk,.desk-b,.ngo{grid-template-columns:1fr;gap:40px}
+  .hero{min-height:auto;padding:100px 0 80px}
+  .idcard{max-width:400px}
+  .positions,.about,.research{grid-template-columns:1fr}
+  .edu{grid-template-columns:1fr}
+  .edu .lst{grid-column:auto;grid-row:auto;grid-template-columns:1fr;margin-top:16px!important}
+  .edu .lst li:nth-last-child(2){border-bottom:1px solid var(--line)}
+  .flow{grid-template-columns:1fr 1fr}
+  .flow div{border-bottom:1px solid var(--line)}
+  .deals{grid-template-columns:1fr 1fr}
+  .realized{grid-template-columns:1fr 1fr}
+  .realized div{border-bottom:1px solid var(--line)}
+  .closed ul{grid-template-columns:1fr}
+  section{padding:96px 0}
+  .scroll-cue{display:none}
+}
+@media (max-width:560px){
+  .head{margin-bottom:40px}
+  .deals,.flow{grid-template-columns:1fr}
+  .flow div{border-right:0}
+  .stats3{grid-template-columns:1fr}
+  .stats3 div{border-right:0;border-bottom:1px solid var(--line);padding-left:0}
+  .stats3 div:last-child{border-bottom:0}
+  .bar{grid-template-columns:96px 1fr 52px;gap:10px;font-size:.8rem}
+  .bar.me .nm::after{content:""}
+  .cs{grid-template-columns:1fr 1fr}
+  #eq{height:240px}
+  .chart,.capital,.alloc{padding:20px}
+  .closed-h,.closed ul{padding-left:20px;padding-right:20px}
+  .realized div{padding:18px 16px}
+  .ngo{padding:24px 20px}
+  .ngo .n3{grid-template-columns:1fr;gap:16px}
+  .mail .copy{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .live,.moon .ring,.scroll-cue::after{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+  .bar .fl{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Mantresh Agrawal, home"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>Mantresh Agrawal</a>
+    <ul id="menu">
+      <li><a href="#positions">Now</a></li>
+      <li><a href="#deals">Deals</a></li>
+      <li><a href="#meliora">Fund</a></li>
+      <li><a href="#desk">Trading</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <div class="mkt" aria-label="Market hours">
+      <span id="nyse"><i></i>NYSE <b>--:--</b></span>
+      <span id="nse"><i></i>NSE <b>--:--</b></span>
+    </div>
+    <a class="btn go" href="#contact">Contact <span class="k">→</span></a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" aria-label="Introduction">
+  <canvas id="candles" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag rv"><i class="live"></i>Trader · Researcher · Investor</span>
+      <h1 class="rv d1">Mantresh<span>Agrawal</span></h1>
+      <p class="lead rv d2">In the market since 2020. Now studying it at <em>Simon Business School</em>.</p>
+      <p class="sub rv d3">I co-manage a student equity fund, run due diligence on startups for a venture fund, compete in the CFA Institute Research Challenge, and build my own tools to test what the market is pricing.</p>
+      <div class="cta rv d4">
+        <a class="btn go" href="#positions">See what I'm working on <span class="k">↓</span></a>
+        <a class="btn out" data-link="cv" target="_blank" rel="noopener">Résumé</a>
+        <a class="btn out" data-link="linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+    <figure class="idcard rv d2" style="margin:0">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <img src="portrait.jpg" onerror="this.onerror=null;this.src='https://mantreshagrawal2048-netizen.github.io/Portfolio/portrait.jpg'" alt="Mantresh Agrawal on the University of Rochester campus" width="880" height="1100">
+      <figcaption class="idmeta">
+        <div><b>MS Finance, STEM</b><small>University of Rochester · Class of 2027</small></div>
+        <span class="tag">Rochester, NY</span>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<!-- ================= OPEN POSITIONS ================= -->
+<section id="positions" class="alt">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="tag">Open positions</span><h2>What I'm working on <span>right now.</span></h2></div>
+      <p>Three seats, three different sides of the market: public equities, venture and sell-side style research.</p>
+    </div>
+    <div class="about edu-top">
+      <div class="card rv edu">
+        <h3 style="display:flex;align-items:center;gap:8px"><i class="live"></i>Education</h3>
+        <p class="school">University of Rochester, Simon Business School</p>
+        <p>MS Finance (STEM-designated) · Aug 2026 – May 2027</p>
+        <ul class="lst" style="margin-top:16px">
+          <li>Financial Markets &amp; Investments</li><li>Corporate Finance</li><li>Financial Statement Analysis</li><li>Mergers &amp; Acquisitions</li><li>Asset Management</li><li>Private Equity</li>
+        </ul>
+      </div>
+    </div>
+    <div class="positions">
+      <a class="card pos rv" href="#meliora">
+        <div class="row"><span class="tag"><i class="live"></i>Live</span><span class="since">Since Sep 2026</span></div>
+        <p class="org">Simon Meliora Fund</p>
+        <h3>Financial Analyst, Financials team</h3>
+        <p>Co-manage a student-run equity fund and cover the financial sector, pitching buy, hold and sell calls to the Investment Committee.</p>
+        <div class="kpi"><b class="up">+5.94%</b><span>Fund return<br>YTD 2026</span></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card pos rv d1" href="#deals">
+        <div class="row"><span class="tag"><i class="live"></i>Live</span><span class="since">Since Oct 2026</span></div>
+        <p class="org">Simon School Venture Fund</p>
+        <h3>Associate, Deal Execution</h3>
+        <p>Lead a team of 4 analysts running due diligence and founder meetings on early-stage startups, then pitch to the Investment Committee.</p>
+        <div class="kpi"><b>10+</b><span>Startups<br>screened</span></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card pos rv d2" href="#research">
+        <div class="row"><span class="tag"><i class="live"></i>Live</span><span class="since">2026 season</span></div>
+        <p class="org">CFA Institute Research Challenge</p>
+        <h3>Equity research team</h3>
+        <p>Building a full equity research report and valuation on MOON Inc, to be defended in front of industry judges.</p>
+        <div class="kpi"><b>MOON</b><span>Subject<br>company</span></div>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DEALS ================= -->
+<section id="deals">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="tag">Venture · Simon School Venture Fund</span><h2>From pitch deck <span>to IC decision.</span></h2></div>
+      <p>At the venture fund my job is execution: take a deal the sourcing team brings in, find out what's true, and tell the Investment Committee whether to write a check.</p>
+    </div>
+    <div class="stats3 rv">
+      <div><b>$2.7M</b><span>student-managed venture fund</span></div>
+      <div><b>4</b><span>analysts on my team</span></div>
+      <div><b>10+</b><span>startups screened since October</span></div>
+    </div>
+    <div class="flow rv" aria-label="Deal process">
+      <div><small>01</small><b>Source</b><p>Founder inbound, alumni network</p></div>
+      <div class="mine"><small>02</small><b>Screen</b><p>Kill weak business models early</p></div>
+      <div class="mine"><small>03</small><b>Diligence</b><p>Market, model, unit economics</p></div>
+      <div class="mine"><small>04</small><b>Founder meetings</b><p>Test claims against evidence</p></div>
+      <div class="mine"><small>05</small><b>Investment Committee</b><p>Recommendation and vote</p></div>
+    </div>
+    <p class="flow-note"><i></i>The stages my team owns</p>
+
+    <div class="deals">
+      <article class="card deal rv"><div class="top"><span>DEAL 01</span><b>Seed</b></div><h3>Augmented-reality dive equipment</h3><p class="sec">Hardware · Defense</p><ul><li>Certification path</li><li>Unit economics</li><li>Dealer channel</li></ul></article>
+      <article class="card deal rv d1"><div class="top"><span>DEAL 02</span><b>Pre-seed</b></div><h3>Browsing-intent retention marketing</h3><p class="sec">E-commerce SaaS</p><ul><li>Beta result quality</li><li>Market sizing</li><li>Go-to-market</li></ul></article>
+      <article class="card deal rv d2"><div class="top"><span>DEAL 03</span><b>Pre-seed</b></div><h3>AI-only ad creative production</h3><p class="sec">AI · Marketing</p><ul><li>Revenue quality</li><li>Pipeline conversion</li><li>Cost structure</li></ul></article>
+      <article class="card deal rv d3"><div class="top"><span>DEAL 04</span><b>Early stage</b></div><h3>Trauma support for first responders</h3><p class="sec">Digital health</p><ul><li>Pilot-to-contract path</li><li>Buyer economics</li><li>Competitive set</li></ul></article>
+      <article class="card deal rv d4"><div class="top"><span>DEAL 05</span><b>Early stage</b></div><h3>AI coaching for racquet sports</h3><p class="sec">Sports tech · AI</p><ul><li>Engagement data</li><li>Monetization</li><li>Data moat</li></ul></article>
+    </div>
+    <p class="nda rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Company names, valuations and figures are withheld. Founders share their materials with the fund in confidence.</p>
+  </div>
+</section>
+
+<!-- ================= MELIORA ================= -->
+<section id="meliora" class="alt">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="tag">Public equities · Meliora Fund</span><h2>Real money, <span>real committee.</span></h2></div>
+      <p>The Meliora Fund is Simon Business School's student-run equity fund. Every position has a thesis, and every thesis gets defended.</p>
+    </div>
+    <div class="split">
+      <div class="rv">
+        <ul class="facts">
+          <li><span>Fund size</span><b>$1.1M</b></li>
+          <li><span>Return, YTD 2026</span><b class="up">+5.94%</b></li>
+          <li><span>My seat</span><b>Financials analyst</b></li>
+          <li><span>Decision forum</span><b>Investment Committee</b></li>
+        </ul>
+        <div class="prose">
+          <p>I do the <strong>fundamental research and valuation</strong> behind buy, hold and sell decisions, pitch recommendations to the Investment Committee, and track each position against the thesis it was bought on.</p>
+          <p>The financials team covers the fund's bank, asset manager and payments exposure:</p>
+        </div>
+        <ul class="chips" aria-label="Financials sector holdings">
+          <li class="hl">BLK</li><li class="hl">BRK.B</li><li class="hl">V</li><li class="hl">JEF</li><li class="hl">BAC</li>
+        </ul>
+      </div>
+      <div class="card alloc rv d1">
+        <div class="alloc-h"><h3>Where the fund's money sits</h3><small>% of AUM · Sep 2026</small></div>
+        <div class="bars" id="bars"></div>
+        <div class="alloc-f"><span id="hover">Hover a sector</span><span>Source: fund kickoff, Oct 2026</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLOSED POSITION ================= -->
+<section id="history">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="tag">Closed positions</span><h2>Before Simon: <span>operating a P&amp;L.</span></h2></div>
+      <p>A year in finance and operations at a fast-growing Indian media company, including owning the numbers for a new-city launch.</p>
+    </div>
+    <article class="card closed rv">
+      <div class="closed-h">
+        <div><span class="tag" style="color:var(--muted)">● Closed</span><h3>Analyst, Finance &amp; Operations</h3><p>Knocksense Media &amp; Services · India</p></div>
+        <p class="when">Nov 2024 – Dec 2025</p>
+      </div>
+      <div class="realized">
+        <div><b class="up">$1.35M</b><span>revenue from 10+ events</span></div>
+        <div><b>$100K+</b><span>sponsorship deals negotiated</span></div>
+        <div><b class="up">+15%</b><span>margin on projects above $1M</span></div>
+        <div><b>10,000+</b><span>attendees reached</span></div>
+        <div><b>30+</b><span>interns built into a team and led</span></div>
+      </div>
+      <ul>
+        <li>Owned the P&amp;L and budget for the Indore market entry, the company's eighth city launch</li>
+        <li>Negotiated sponsorships with Hyundai, Toyota, Oppo and Swiggy</li>
+        <li>Supported budgeting and planning on $1M+ projects; tracked variances and lifted margins 15%</li>
+        <li>Coordinated cross-functional teams and outside partners across 10+ events</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ================= DESK ================= -->
+<section id="desk" class="alt">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="tag">The trading desk</span><h2>Six years <span>in the market.</span></h2></div>
+      <p>Before business school I managed capital for a small private client group across Indian and US markets, and built automated systems to test my ideas before trusting them.</p>
+    </div>
+    <div class="desk">
+      <div class="card capital rv">
+        <div>
+          <span class="tag">Capital managed</span>
+          <div class="big">~$100K</div>
+          <p>Combined capital for a small private client group, Nov 2020 to Aug 2026.</p>
+        </div>
+        <dl>
+          <div><dt>Markets</dt><dd>India · US</dd></div>
+          <div><dt>Instruments</dt><dd>Equity, F&amp;O</dd></div>
+          <div><dt>Style</dt><dd>Short-term</dd></div>
+          <div><dt>Approach</dt><dd>Data-driven</dd></div>
+        </dl>
+      </div>
+      <figure class="card chart rv d1" style="margin:0">
+        <div class="chart-h">
+          <div><h3>Griffin · automated options system</h3><small>Indian index options · Aug 2022 – Jan 2023 · ₹50,000 test capital</small></div>
+          <span class="bt">Backtest</span>
+        </div>
+        <div class="readout" id="readout" aria-live="polite">Move across the chart to read the equity curve</div>
+        <svg id="eq" role="img" aria-label="Griffin backtest equity curve, from zero to about 71,600 rupees with a drawdown in the first months"></svg>
+        <div class="cs">
+          <div><small>Net P&amp;L</small><b class="up">+₹71,616</b></div>
+          <div><small>Sharpe, ann.</small><b>2.06</b></div>
+          <div><small>Max drawdown</small><b class="dn">−37.2%</b></div>
+          <div><small>Trades</small><b>293</b></div>
+        </div>
+      </figure>
+    </div>
+    <div class="desk-b">
+      <div class="rv">
+        <h3>How I trade</h3>
+        <div class="prose">
+          <p>Price structure first: where liquidity sits and when the market is active. The higher timeframe sets direction, the lower one times the entry, and nothing gets executed without passing a checklist.</p>
+          <p>I wrote the gold version of this process down as <strong>The XAUUSD Playbook</strong>.</p>
+        </div>
+        <div class="tf"><span>Direction <b>1H</b></span><span>Entry <b>5–15m</b></span><span>Built via <b>API</b></span></div>
+      </div>
+      <div class="rv d1">
+        <table class="st">
+          <caption>Automated systems · backtested via API on an Indian index</caption>
+          <thead><tr><th>System</th><th>Return</th><th>Sharpe</th><th>Max DD</th><th>Trades</th></tr></thead>
+          <tbody>
+            <tr><td>Kuber</td><td class="up">+84%</td><td>1.75</td><td class="dn">−33.1%</td><td>123</td></tr>
+            <tr><td>Griffin</td><td class="up">+143%</td><td>2.06</td><td class="dn">−37.2%</td><td>293</td></tr>
+          </tbody>
+        </table>
+        <p class="disc">Backtests, not live results: about six months each on ₹50,000 of test capital, before costs. The trade logs showed most profit came from a few trades and the edge was not statistically significant, so both stay in research.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section id="research">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="tag">Research &amp; builds</span><h2>Work you can <span>open and read.</span></h2></div>
+      <p>A research report, a competition in progress, a book and a live data product.</p>
+    </div>
+    <div class="research">
+      <article class="card rs rv">
+        <div class="vis">
+          <div class="tag">Fwd P/E by scenario</div>
+          <div class="pe" role="img" aria-label="Forward P/E range by scenario: recession about 12 to 18 times, geopolitical shock 18 to 22, base case 25 to 30, AI upside 30 to 35">
+            <div class="pe-r"><span>Recession</span><div class="pe-t"><div class="pe-f" style="left:7.7%;width:23%;background:var(--red)"></div></div></div>
+            <div class="pe-r"><span>Geo shock</span><div class="pe-t"><div class="pe-f" style="left:30.8%;width:15.4%;background:var(--amber)"></div></div></div>
+            <div class="pe-r"><span>Base</span><div class="pe-t"><div class="pe-f" style="left:57.7%;width:19.2%;background:#8C97A6"></div></div></div>
+            <div class="pe-r"><span>AI upside</span><div class="pe-t"><div class="pe-f" style="left:76.9%;width:19.2%;background:var(--green)"></div></div></div>
+            <div class="pe-ax"><b></b><div><span style="left:0">10x</span><span style="left:38.5%">20x</span><span style="left:76.9%">30x</span></div></div>
+          </div>
+          <div class="bigstat">~$300B<small>AI-chip demand by 2029E · ~29% CAGR</small></div>
+        </div>
+        <div class="body">
+          <p class="kind">Equity research · Feb 2026</p>
+          <h3>Silicon Sovereignty</h3>
+          <p>A long-term thesis on TSMC, ASML and NVIDIA. Maps the chip supply chain's chokepoints (TSMC holds over 90% of leading-edge foundry share), then stress-tests it with four valuation scenarios from ~12x to 35x forward P/E and a five-factor risk framework.</p>
+          <div class="acts"><a class="btn go" data-link="report" target="_blank" rel="noopener">Read the report <span class="k">→</span></a></div>
+        </div>
+      </article>
+
+      <article class="card rs rv d1">
+        <div class="vis">
+          <div class="tag"><i class="live"></i>In progress</div>
+          <div class="moon"><div class="ring"></div><div class="orb"></div></div>
+          <div class="tag" style="color:var(--dim)">Subject company · MOON Inc</div>
+        </div>
+        <div class="body">
+          <p class="kind">Competition · 2026</p>
+          <h3>CFA Institute Research Challenge</h3>
+          <p>The CFA Institute's global equity research competition. Our team is analyzing MOON Inc: building the model, writing the report and preparing to defend a recommendation in front of industry judges.</p>
+          <div class="acts"><span class="tag" style="color:var(--dim)">Report coming soon</span></div>
+        </div>
+      </article>
+
+      <article class="card rs rv">
+        <div class="vis"><div class="cover"><img src="xauusd-cover.jpg" onerror="this.onerror=null;this.src='https://mantreshagrawal2048-netizen.github.io/Portfolio/xauusd-cover.jpg'" alt="Cover of The XAUUSD Playbook by Mantresh Agrawal" width="300" height="469"></div></div>
+        <div class="body">
+          <p class="kind">Book · 48 pages · Kindle · Feb 2026</p>
+          <h3>The XAUUSD Playbook</h3>
+          <p>My gold trading framework, self-published: multi-timeframe analysis, trend-versus-range filtering, session timing, and spotting the liquidity traps that catch retail traders.</p>
+          <div class="acts"><a class="btn go" data-link="playbookPdf" target="_blank" rel="noopener">Read the book <span class="k">→</span></a><a class="tl" data-link="playbook" target="_blank" rel="noopener">Amazon ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card rs rv d1">
+        <div class="vis">
+          <div class="tag"><i class="live"></i>Live · refreshes every 30 min</div>
+          <ul class="srcs" aria-label="Data sources">
+            <li><span>InvestorGain</span><span>● ok</span></li><li><span>IPOGyani</span><span>● ok</span></li><li><span>IPOWatch</span><span>● ok</span></li><li><span>IPO Ji</span><span>● ok</span></li><li><span>IPO Guru</span><span>● ok</span></li>
+          </ul>
+          <div class="tag" style="color:var(--dim)">→ One consensus GMP</div>
+        </div>
+        <div class="body">
+          <p class="kind">Python · GitHub Actions · JS · Oct 2026</p>
+          <h3>Live IPO GMP Tracker</h3>
+          <p>Five Indian IPO sites quote five different grey market premiums. This tool merges them into one consensus estimate, flags duplicate sources and price mismatches, and backtests GMP against actual listing gains. Zero hosting cost.</p>
+          <div class="acts"><a class="btn go" data-link="ipoSite" target="_blank" rel="noopener">Open live site <span class="k">→</span></a><a class="tl" data-link="ipoCode" target="_blank" rel="noopener">Code ↗</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="alt">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="tag">About</span><h2>Training, toolkit <span>and the rest.</span></h2></div>
+      <p>Formal finance training at Simon, the tools I use every day, and the work I do outside markets.</p>
+    </div>
+    <div class="about about2">
+      <div class="card rv">
+        <h3>Toolkit</h3>
+        <div class="sk"><b>Valuation &amp; modeling</b><span>DCF, LBO, comparable companies, precedent transactions, 3-statement models</span></div>
+        <div class="sk"><b>Markets</b><span>Fundamental and technical analysis, options, futures, portfolio analysis, risk management</span></div>
+        <div class="sk"><b>Data &amp; tools</b><span>Python, Excel, Bloomberg Terminal, Power BI, API integration, web scraping, GitHub Actions</span></div>
+        <div class="sk"><b>Core</b><span>Investment research, stakeholder management, business development, client relationships</span></div>
+      </div>
+      <div class="card rv d1">
+        <h3>Programs &amp; certifications</h3>
+        <ul class="lst">
+          <li>McKinsey Forward Program</li>
+          <li>J.P. Morgan Investment Banking Virtual Experience</li>
+          <li>Goldman Sachs Fundamentals of Business Finance</li>
+          <li>Bocconi: Private Equity &amp; Venture Capital</li>
+          <li>London Business School: Financial Analysis</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card ngo rv">
+      <div>
+        <span class="tag">Beyond markets · since Nov 2018</span>
+        <h3>Dharam Ganga Seva Samiti</h3>
+        <p>I founded and lead a volunteer non-profit in India that gives direct financial and material support to underserved families. I raise the money and personally direct where it goes.</p>
+      </div>
+      <div class="n3">
+        <div><b>500+</b><span>volunteers</span></div>
+        <div><b>$25K+</b><span>distributed</span></div>
+        <div><b>1,000+</b><span>families reached</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact alt">
+  <div class="wrap">
+    <span class="tag rv"><i class="live"></i>Open line</span>
+    <h2 class="rv d1">Let's talk<br><span>markets.</span></h2>
+    <p class="rv d2">Investment research, asset management, venture or trading: I'm always up for the conversation.</p>
+    <div class="rv d3"><a class="mail" data-link="email" id="mail"></a></div>
+    <div class="cta rv d4">
+      <a class="btn go" data-link="linkedin" target="_blank" rel="noopener">Connect on LinkedIn <span class="k">↗</span></a>
+      <a class="btn out" data-link="cv" target="_blank" rel="noopener">Download résumé</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap ft">
+    <p>Backtest results are historical simulations and not live trading. Fund figures belong to the respective student funds. Nothing here is investment advice. © <span id="yr">2026</span> Mantresh Agrawal.</p>
+    <nav aria-label="Footer"><a href="#top">Top ↑</a><a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a><a href="#contact">Contact</a></nav>
+  </div>
+</footer>
+
+<script>
+/* ===== EDIT YOUR DETAILS HERE (empty value hides that button) ===== */
+const CONFIG = {
+  email: "Contactmantresh@gmail.com",
+  linkedin: "https://www.linkedin.com/in/mantresh-agrawal/",
+  cv: "Mantresh-Agrawal-Resume.pdf",
+  ipoSite: "https://mantreshagrawal2048-netizen.github.io/ipo-gmp-live/",
+  ipoCode: "https://github.com/mantreshagrawal2048-netizen/ipo-gmp-live",
+  playbookPdf: "xauusd-playbook.pdf",
+  playbook: "https://a.co/d/0ipQFekR",
+  report: "silicon-sovereignty-report.pdf"
+};
+/* =================================================================== */
+{
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* links */
+document.querySelectorAll("[data-link]").forEach(a=>{
+  const k=a.dataset.link, v=CONFIG[k];
+  if(!v){a.style.display="none";return;}
+  if(k==="email"){a.href="mailto:"+v;a.innerHTML='<span></span><span class="copy">Email</span>';a.firstChild.textContent=v;}
+  else a.href=v;
+});
+document.getElementById("yr").textContent=new Date().getFullYear();
+
+/* mobile menu */
+const nav=document.getElementById("nav"), bg=nav.querySelector(".burger");
+bg.addEventListener("click",()=>{const o=nav.classList.toggle("open");bg.setAttribute("aria-expanded",o);});
+nav.querySelectorAll("#menu a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");bg.setAttribute("aria-expanded","false");}));
+
+/* active nav link */
+const links=[...nav.querySelectorAll("#menu a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id));}});},{rootMargin:"-45% 0px -50% 0px"});
+secs.forEach(s=>s&&so.observe(s));
+
+/* market clock: NYSE 9:30–16:00 ET, NSE 9:15–15:30 IST, weekdays (exchange holidays not included) */
+function mk(id,tz,o,c){
+  const el=document.getElementById(id); if(!el) return;
+  const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:tz,hour:"2-digit",minute:"2-digit",weekday:"short",hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const h=+p.hour%24, m=+p.minute, t=h*60+m, wk=!["Sat","Sun"].includes(p.weekday);
+  const open=wk&&t>=o&&t<c;
+  el.classList.toggle("open",open);
+  el.querySelector("b").textContent=String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+(open?" OPEN":" CLOSED");
+}
+function clock(){mk("nyse","America/New_York",570,960);mk("nse","Asia/Kolkata",555,930);}
+clock(); setInterval(clock,20000);
+
+/* reveal on scroll */
+const rv=document.querySelectorAll(".rv");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+rv.forEach(e=>io.observe(e));
+
+/* ===== hero candlestick field (decorative, generated) ===== */
+const cv=document.getElementById("candles"), cx=cv.getContext("2d");
+let W=0,H=0,dpr=1,candles=[],off=0,last=0,price=100;
+const CW=11, GAP=5, STEP=CW+GAP;
+function rnd(seed){let s=seed;return()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0),((s^s>>>14)>>>0)/4294967296);}
+const R=rnd(20201102);
+function next(){
+  const o=price, drift=.06, vol=1.6;
+  const c=o+(R()-.5+drift*.5)*vol*2;
+  const h=Math.max(o,c)+R()*vol, l=Math.min(o,c)-R()*vol;
+  price=c; return {o,h,l,c};
+}
+function size(){
+  dpr=Math.min(devicePixelRatio||1,2); W=cv.clientWidth; H=cv.clientHeight;
+  cv.width=W*dpr; cv.height=H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+  const need=Math.ceil(W/STEP)+3;
+  while(candles.length<need) candles.push(next());
+}
+function draw(){
+  cx.clearRect(0,0,W,H);
+  const vis=candles.slice(-Math.ceil(W/STEP)-2);
+  let lo=Infinity,hi=-Infinity; vis.forEach(k=>{lo=Math.min(lo,k.l);hi=Math.max(hi,k.h);});
+  const pad=(hi-lo)*.25, top=H*.18, bot=H*.92;
+  const y=v=>bot-(v-(lo-pad))/((hi+pad)-(lo-pad))*(bot-top);
+  /* grid */
+  cx.strokeStyle="rgba(255,255,255,.035)"; cx.lineWidth=1;
+  for(let gy=0;gy<H;gy+=64){cx.beginPath();cx.moveTo(0,gy+.5);cx.lineTo(W,gy+.5);cx.stroke();}
+  for(let gx=0;gx<W;gx+=128){cx.beginPath();cx.moveTo(gx+.5,0);cx.lineTo(gx+.5,H);cx.stroke();}
+  const n=vis.length;
+  vis.forEach((k,i)=>{
+    const x=W-(n-i)*STEP+STEP-off;
+    const up=k.c>=k.o, col=up?"0,229,153":"255,77,94";
+    cx.strokeStyle=`rgba(${col},.55)`; cx.beginPath(); cx.moveTo(x+CW/2,y(k.h)); cx.lineTo(x+CW/2,y(k.l)); cx.stroke();
+    cx.fillStyle=`rgba(${col},${up?.5:.42})`;
+    const yt=y(Math.max(k.o,k.c)), yb=y(Math.min(k.o,k.c));
+    cx.fillRect(x,yt,CW,Math.max(1.5,yb-yt));
+  });
+  /* last price line */
+  const lp=y(vis[n-1].c);
+  cx.setLineDash([4,5]); cx.strokeStyle="rgba(0,229,153,.5)"; cx.beginPath(); cx.moveTo(0,lp); cx.lineTo(W,lp); cx.stroke(); cx.setLineDash([]);
+}
+function loop(t){
+  if(!last) last=t;
+  const dt=t-last; last=t;
+  off+=dt*.012;
+  if(off>=STEP){off-=STEP;candles.push(next());if(candles.length>400)candles.splice(0,candles.length-400);}
+  /* live-tick the forming candle */
+  const k=candles[candles.length-1]; const tick=(R()-.48)*.18; k.c+=tick; k.h=Math.max(k.h,k.c); k.l=Math.min(k.l,k.c); price=k.c;
+  draw(); if(heroOn) requestAnimationFrame(loop); else last=0;
+}
+let heroOn=true;
+size(); draw();
+addEventListener("resize",()=>{size();draw();});
+if(!reduce){
+  requestAnimationFrame(loop);
+  new IntersectionObserver(es=>{const v=es[0].isIntersecting; if(v&&!heroOn){heroOn=true;requestAnimationFrame(loop);} heroOn=v;}).observe(cv);
+}
+
+/* ===== Meliora allocation bars ===== */
+const alloc=[["TMT",25.2,"$278K · 14 names"],["Index ETFs",24.6,"$271K · VOO, IJK"],["Cash",14.3,"$158K · Treasury MMF"],["Consumer",9.3,"$103K · 11 names"],["Financials",8.6,"$95K · BLK, BRK.B, V, JEF, BAC",1],["Healthcare",7.8,"$86K · 7 names"],["Energy & Utilities",7.1,"$78K · 4 names"],["Industrials",3.1,"$34K · 4 names"]];
+const bars=document.getElementById("bars"), hov=document.getElementById("hover");
+bars.innerHTML=alloc.map(a=>`<div class="bar${a[3]?" me":""}" data-d="${a[0]}: ${a[2]}"><span class="nm">${a[0]}</span><span class="tr"><span class="fl" data-w="${a[1]/25.2*100}"></span></span><span class="v">${a[1].toFixed(1)}%</span></div>`).join("");
+bars.querySelectorAll(".bar").forEach(b=>{
+  b.addEventListener("mouseenter",()=>hov.textContent=b.dataset.d);
+  b.addEventListener("mouseleave",()=>hov.textContent="Hover a sector");
+});
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){bars.querySelectorAll(".fl").forEach(f=>f.style.width=f.dataset.w+"%");o.disconnect();}},{threshold:.3}).observe(bars);
+
+/* ===== Griffin equity curve with crosshair ===== */
+const data=[["2022-08-01",0],["2022-08-03",-2436],["2022-08-05",-3262],["2022-08-10",-6236],["2022-08-12",-5896],["2022-08-17",-6944],["2022-08-18",-14159],["2022-08-19",-10805],["2022-08-23",-8290],["2022-08-25",2606],["2022-08-29",-3596],["2022-09-01",-6706],["2022-09-05",-7626],["2022-09-07",-7249],["2022-09-09",-1614],["2022-09-13",-3990],["2022-09-15",5691],["2022-09-19",10374],["2022-09-21",11586],["2022-09-23",8878],["2022-09-27",1020],["2022-09-30",-3946],["2022-10-04",-2625],["2022-10-07",1585],["2022-10-11",-141],["2022-10-13",-3982],["2022-10-17",2034],["2022-10-19",1749],["2022-10-21",2766],["2022-10-27",-1658],["2022-10-31",2660],["2022-11-02",-922],["2022-11-04",-2130],["2022-11-09",-2750],["2022-11-11",-1021],["2022-11-15",-5556],["2022-11-17",-7976],["2022-11-21",-7908],["2022-11-23",-10190],["2022-11-25",-9950],["2022-11-29",-11321],["2022-12-02",-8028],["2022-12-06",-7000],["2022-12-08",-4116],["2022-12-12",-6760],["2022-12-14",-5828],["2022-12-16",3484],["2022-12-20",2256],["2022-12-22",15170],["2022-12-26",28932],["2022-12-28",34585],["2022-12-30",48379],["2023-01-03",46755],["2023-01-05",43716],["2023-01-09",48145],["2023-01-11",54640],["2023-01-13",51719],["2023-01-17",52714],["2023-01-19",46459],["2023-01-23",47009],["2023-01-25",71616],["2023-01-27",71616]];
+const eq=document.getElementById("eq"), ro=document.getElementById("readout");
+const t0=+new Date(data[0][0]), t1=+new Date(data[data.length-1][0]);
+const fmt=v=>(v>=0?"+":"−")+"₹"+Math.abs(v).toLocaleString("en-IN");
+const fd=d=>new Date(d+"T12:00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+let G=null, drawn=false;
+function drawEq(){
+  const w=eq.clientWidth, h=eq.clientHeight, L=w<480?40:52, Rr=14, T=14, B=24;
+  const yMin=-25000,yMax=80000;
+  const X=d=>L+(+new Date(d)-t0)/(t1-t0)*(w-L-Rr), Y=v=>T+(yMax-v)/(yMax-yMin)*(h-T-B);
+  let s=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00E599" stop-opacity=".28"/><stop offset="1" stop-color="#00E599" stop-opacity="0"/></linearGradient><clipPath id="cp"><rect id="cpr" x="0" y="0" width="${drawn?w:0}" height="${h}"/></clipPath></defs>`;
+  [0,25000,50000,75000].forEach(v=>{s+=`<line x1="${L}" x2="${w-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,${v?.06:.18})" ${v?'stroke-dasharray="2 4"':''}/><text x="${L-8}" y="${Y(v)+3.5}" text-anchor="end">${v?"₹"+v/1000+"K":"0"}</text>`;});
+  const ticks=w<480?[["2022-08-01","Aug 22"],["2023-01-27","Jan 23"]]:[["2022-08-01","Aug 22"],["2022-10-01","Oct"],["2022-12-01","Dec"],["2023-01-27","Jan 23"]];
+  ticks.forEach((p,i,a)=>{s+=`<text x="${X(p[0])}" y="${h-6}" text-anchor="${i===0?"start":i===a.length-1?"end":"middle"}">${p[1]}</text>`;});
+  const line=data.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(" ");
+  s+=`<g clip-path="url(#cp)"><path d="${line} L${X(data[data.length-1][0])} ${Y(0)} L${X(data[0][0])} ${Y(0)} Z" fill="url(#ga)"/><path d="${line}" fill="none" stroke="#00E599" stroke-width="2" stroke-linejoin="round"/></g>`;
+  s+=`<g id="xh" style="display:none"><line id="xv" y1="${T}" y2="${h-B}" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 3"/><line id="xhz" x1="${L}" x2="${w-Rr}" stroke="rgba(255,255,255,.18)" stroke-dasharray="3 3"/><circle id="xd" r="5" fill="#00E599" stroke="#0D1117" stroke-width="2"/></g>`;
+  s+=`<rect id="hit" x="${L}" y="0" width="${w-L-Rr}" height="${h}" fill="transparent"/>`;
+  eq.setAttribute("viewBox",`0 0 ${w} ${h}`); eq.innerHTML=s; G={X,Y,L,w,h};
+  const hit=eq.querySelector("#hit"), xh=eq.querySelector("#xh");
+  const mv=ev=>{
+    const r=eq.getBoundingClientRect(), px=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;
+    let best=data[0],bd=1e9; data.forEach(p=>{const dd=Math.abs(X(p[0])-px); if(dd<bd){bd=dd;best=p;}});
+    const x=X(best[0]), y=Y(best[1]);
+    xh.style.display=""; eq.querySelector("#xv").setAttribute("x1",x); eq.querySelector("#xv").setAttribute("x2",x);
+    eq.querySelector("#xhz").setAttribute("y1",y); eq.querySelector("#xhz").setAttribute("y2",y);
+    const d=eq.querySelector("#xd"); d.setAttribute("cx",x); d.setAttribute("cy",y); d.setAttribute("fill",best[1]>=0?"#00E599":"#FF4D5E");
+    ro.innerHTML=`<b>${fd(best[0])}</b> · Cumulative P&amp;L <b class="${best[1]>=0?"up":"dn"}">${fmt(best[1])}</b>`;
+  };
+  hit.addEventListener("mousemove",mv); hit.addEventListener("touchmove",mv,{passive:true}); hit.addEventListener("touchstart",mv,{passive:true});
+  hit.addEventListener("mouseleave",()=>{xh.style.display="none";ro.textContent="Move across the chart to read the equity curve";});
+}
+drawEq();
+new ResizeObserver(()=>drawEq()).observe(eq);
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();
+  if(reduce){drawn=true;drawEq();return;}
+  const r=eq.querySelector("#cpr"), w=G.w, st=performance.now();
+  (function an(t){const p=Math.min(1,(t-st)/1800), e=1-Math.pow(1-p,3); const rr=eq.querySelector("#cpr"); if(rr) rr.setAttribute("width",w*e); if(p<1) requestAnimationFrame(an); else drawn=true;})(st);
+}},{threshold:.35}).observe(eq);
+}
+</script>
+</body>
+</html>
