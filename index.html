@@ -71,7 +71,7 @@ a{color:inherit}
 .nav ul a:hover,.nav ul a.on{color:var(--text)}
 .mkt{margin-left:auto;display:flex;gap:18px;font-family:var(--mono);font-size:.72rem;color:var(--muted);white-space:nowrap}
 .mkt span{display:inline-flex;align-items:center;gap:6px}
-.mkt i{width:6px;height:6px;border-radius:50%;background:var(--dim)}
+.mkt i{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 7px rgba(255,77,94,.7)}
 .mkt .open i{background:var(--green);box-shadow:0 0 8px var(--green)}
 .mkt b{color:var(--text);font-weight:500}
 .nav .btn{padding:9px 16px;font-size:.84rem}
@@ -313,6 +313,7 @@ table.st td:first-child{font-family:var(--sans);font-weight:700}
 .contact::before{content:"";position:absolute;left:50%;top:0;width:900px;height:500px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,229,153,.14),transparent);pointer-events:none}
 .contact h2{font-size:clamp(3rem,9vw,8rem);line-height:.9;letter-spacing:-.06em;font-weight:800;margin:20px 0 26px;position:relative}
 .contact h2 span{color:transparent;-webkit-text-stroke:1.5px var(--green)}
+.contact h2 .rdot{-webkit-text-stroke-color:var(--red)}
 .contact p{color:var(--muted);max-width:46ch;margin:0 auto 34px;font-size:1.05rem}
 .mail{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:clamp(.95rem,2vw,1.3rem);padding:14px 20px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);text-decoration:none;margin-bottom:22px;position:relative}
 .mail:hover{border-color:var(--green)}
@@ -736,7 +737,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:.78rem;color:va
     </div>
     <div class="card ngo rv">
       <div>
-        <span class="tag">Beyond markets · since Nov 2018</span>
+        <span class="tag"><i class="live"></i>Live · Beyond markets · since Nov 2018</span>
         <h3>Dharam Ganga Seva Samiti</h3>
         <p>I founded and lead a volunteer non-profit in India that gives direct financial and material support to underserved families. I raise the money and personally direct where it goes.</p>
       </div>
@@ -753,7 +754,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:.78rem;color:va
 <section id="contact" class="contact alt">
   <div class="wrap">
     <span class="tag rv"><i class="live"></i>Open line</span>
-    <h2 class="rv d1">Let's talk<br><span>markets.</span></h2>
+    <h2 class="rv d1">Let's talk<br><span>markets</span><span class="rdot">.</span></h2>
     <p class="rv d2">Investment research, asset management, venture or trading: I'm always up for the conversation.</p>
     <div class="rv d3"><a class="mail" data-link="email" id="mail"></a></div>
     <div class="cta rv d4">
@@ -903,12 +904,13 @@ function drawEq(){
   const w=eq.clientWidth, h=eq.clientHeight, L=w<480?40:52, Rr=14, T=14, B=24;
   const yMin=-25000,yMax=80000;
   const X=d=>L+(+new Date(d)-t0)/(t1-t0)*(w-L-Rr), Y=v=>T+(yMax-v)/(yMax-yMin)*(h-T-B);
-  let s=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00E599" stop-opacity=".28"/><stop offset="1" stop-color="#00E599" stop-opacity="0"/></linearGradient><clipPath id="cp"><rect id="cpr" x="0" y="0" width="${drawn?w:0}" height="${h}"/></clipPath></defs>`;
+  const zo=((Y(0)-T)/(h-B-T)).toFixed(4);
+  let s=`<defs><linearGradient id="ga" gradientUnits="userSpaceOnUse" x1="0" y1="${T}" x2="0" y2="${h-B}"><stop offset="0" stop-color="#00E599" stop-opacity=".3"/><stop offset="${zo}" stop-color="#00E599" stop-opacity=".02"/><stop offset="${zo}" stop-color="#FF4D5E" stop-opacity=".04"/><stop offset="1" stop-color="#FF4D5E" stop-opacity=".3"/></linearGradient><linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="0" y1="${T}" x2="0" y2="${h-B}"><stop offset="${zo}" stop-color="#00E599"/><stop offset="${zo}" stop-color="#FF4D5E"/></linearGradient><clipPath id="cp"><rect id="cpr" x="0" y="0" width="${drawn?w:0}" height="${h}"/></clipPath></defs>`;
   [0,25000,50000,75000].forEach(v=>{s+=`<line x1="${L}" x2="${w-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,${v?.06:.18})" ${v?'stroke-dasharray="2 4"':''}/><text x="${L-8}" y="${Y(v)+3.5}" text-anchor="end">${v?"₹"+v/1000+"K":"0"}</text>`;});
   const ticks=w<480?[["2022-08-01","Aug 22"],["2023-01-27","Jan 23"]]:[["2022-08-01","Aug 22"],["2022-10-01","Oct"],["2022-12-01","Dec"],["2023-01-27","Jan 23"]];
   ticks.forEach((p,i,a)=>{s+=`<text x="${X(p[0])}" y="${h-6}" text-anchor="${i===0?"start":i===a.length-1?"end":"middle"}">${p[1]}</text>`;});
   const line=data.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(" ");
-  s+=`<g clip-path="url(#cp)"><path d="${line} L${X(data[data.length-1][0])} ${Y(0)} L${X(data[0][0])} ${Y(0)} Z" fill="url(#ga)"/><path d="${line}" fill="none" stroke="#00E599" stroke-width="2" stroke-linejoin="round"/></g>`;
+  s+=`<g clip-path="url(#cp)"><path d="${line} L${X(data[data.length-1][0])} ${Y(0)} L${X(data[0][0])} ${Y(0)} Z" fill="url(#ga)"/><path d="${line}" fill="none" stroke="url(#gl)" stroke-width="2" stroke-linejoin="round"/></g>`;
   s+=`<g id="xh" style="display:none"><line id="xv" y1="${T}" y2="${h-B}" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 3"/><line id="xhz" x1="${L}" x2="${w-Rr}" stroke="rgba(255,255,255,.18)" stroke-dasharray="3 3"/><circle id="xd" r="5" fill="#00E599" stroke="#0D1117" stroke-width="2"/></g>`;
   s+=`<rect id="hit" x="${L}" y="0" width="${w-L-Rr}" height="${h}" fill="transparent"/>`;
   eq.setAttribute("viewBox",`0 0 ${w} ${h}`); eq.innerHTML=s; G={X,Y,L,w,h};
